@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>TutorFlow - Module 4</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #F5EBDD;
+            color: #4B3621;
+            margin: 0;
+        }
+
+        #loginPage {
+            background-color: #FFF8EC;
+            width: 350px;
+            margin: 70px auto;
+            padding: 25px;
+            text-align: center;
+            border-radius: 10px;
+            box-shadow: 0 0 10px #C4A484;
+        }
+
+        h1, h2, h3 {
+            color: #5C3A21;
+        }
+
+        input, select {
+            width: 90%;
+            padding: 10px;
+            margin: 8px;
+            border: 1px solid #B89B7A;
+            border-radius: 5px;
+            background-color: #FFFDF8;
+            color: #4B3621;
+            box-sizing: border-box;
+        }
+
+        button {
+            background-color: #6F4E37;
+            color: white;
+            padding: 10px 16px;
+            margin: 4px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #4B3621;
+        }
+
+        #message, .message {
+            color: #A0522D;
+            font-weight: bold;
+        }
+
+        .demoNote {
+            margin-top: 15px;
+            padding: 10px;
+            background-color: #F5EBDD;
+            border-radius: 6px;
+            font-size: 12px;
+            text-align: left;
+            line-height: 1.6;
+        }
+
+        #app {
+            display: none;
+        }
+
+        .header {
+            background-color: #5C3A21;
+            color: #F5EBDD;
+            padding: 12px 22px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header h2 {
+            color: #F5EBDD;
+            margin: 8px 0;
+        }
+
+        .logout {
+            background-color: #A0522D;
+        }
+
+        .navigation {
+            background-color: #8B5E3C;
+            padding: 8px 15px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+        }
+
+        .navigation button {
+            background-color: #FFF8EC;
+            color: #5C3A21;
+        }
+
+        .navigation button:hover {
+            background-color: #E6D5BF;
+        }
+
+        .content {
+            padding: 20px 25px;
+        }
+
+        .page {
+            display: none;
+            background-color: #FFF8EC;
+            padding: 20px;
+            margin: 10px 0 25px;
+            border-radius: 10px;
+            box-shadow: 0 0 8px #C4A484;
+        }
+
+        .cards {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .card {
+            background-color: #FFF8EC;
+            padding: 16px;
+            min-width: 150px;
+            border-radius: 10px;
+            box-shadow: 0 0 8px #C4A484;
+            text-align: center;
+        }
+
+        .card h2 {
+            margin-bottom: 4px;
+        }
+
+        .section {
+            background-color: #FFFDF8;
+            padding: 15px;
+            margin-top: 18px;
+            border-radius: 8px;
+        }
+
+        .section input, .section select {
+            width: 220px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        th, td {
+            border: 1px solid #C4A484;
+            padding: 9px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #6F4E37;
+            color: #F5EBDD;
+        }
+
+        tr:nth-child(even) td {
+            background-color: #F5EBDD;
+        }
+
+        .notification {
+            background-color: #F5EBDD;
+            border-left: 4px solid #6F4E37;
+            padding: 12px;
+            margin: 8px 0;
+        }
+
+        @media (max-width: 650px) {
+            .content {
+                padding: 12px;
+            }
+
+            .section input, .section select {
+                width: 95%;
+            }
+
+            table {
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="loginPage">
+        <h1>TutorFlow</h1>
+        <h3>User Login</h3>
+
+        <input type="text" id="username" placeholder="Enter official Email Id">
+        <input type="password" id="password" placeholder="Enter Password">
+
+        <select id="role">
+            <option value="">Select Your Role</option>
+            <option value="Admin">Admin</option>
+            <option value="HOD">HOD</option>
+            <option value="Tutor">Tutor</option>
+        </select>
+
+        <br>
+        <button onclick="login()">Login</button>
+        <p id="message"></p>
+
+        <div class="demoNote">
+            <b>Demo Accounts</b><br>
+            Admin: admin@skcet.ac.in / admin123<br>
+            HOD: 26cs475@skcet.ac.in / hod123<br>
+            HOD: 26cs480@skcet.ac.in / hod123<br>
+            Tutor: 26cs101@skcet.ac.in / tutor123<br>
+            Tutor: 26cs102@skcet.ac.in / tutor123<br>
+            Tutor: 26cs103@skcet.ac.in / tutor123<br>
+            Tutor: 26cs104@skcet.ac.in / tutor123
+        </div>
+    </div>
+
+    <div id="app">
+        <div class="header">
+            <h2>TutorFlow</h2>
+            <div>
+                <span id="welcome"></span>
+                <button class="logout" onclick="logout()">Logout</button>
+            </div>
+        </div>
+
+        <div class="navigation">
+            <button onclick="showPage('dashboardPage')">Dashboard</button>
+            <button id="tutorNav" onclick="showPage('tutorsPage')">Tutors</button>
+            <button id="sessionNav" onclick="showPage('sessionsPage')">Sessions</button>
+            <button onclick="showPage('timetablePage')">Timetable</button>
+            <button onclick="showPage('leavePage')">Leave Requests</button>
+            <button onclick="showPage('notificationsPage')">Notifications</button>
+        </div>
+
+        <div class="content">
+            <div class="page" id="dashboardPage">
+                <h2>Dashboard</h2>
+                <p id="roleMessage"></p>
+                <div class="cards" id="dashboardCards"></div>
+                <div id="dashboardDetails"></div>
+            </div>
+
+            <div class="page" id="tutorsPage">
+                <h2>Tutor Management</h2>
+                <div id="tutorManager" class="section">
+                    <h3>Add Tutor</h3>
+                    <input type="text" id="tutorName" placeholder="Enter Tutor Name">
+                    <input type="text" id="subject" placeholder="Enter Subject">
+                    <input type="number" id="limit" min="1" max="24" placeholder="Daily Workload Limit in Hours">
+                    <br>
+                    <button onclick="addTutor()">Add Tutor</button>
+                    <p class="message" id="tutorMessage"></p>
+                </div>
+                <div class="section">
+                    <h3>Tutor Details</h3>
+                    <div id="tutorTable"></div>
+                </div>
+            </div>
+
+            <div class="page" id="sessionsPage">
+                <h2>Session Management</h2>
+                <div class="section">
+                    <h3>Assign a Tutoring Session</h3>
+                    <select id="sessionTutor"><option value="">Select Tutor</option></select>
+                    <select id="sessionBatch"><option value="">Select Batch</option></select>
+                    <br>
+                    <label>Date</label>
+                    <input type="date" id="sessionDate">
+                    <label>Start</label>
+                    <input type="time" id="sessionStart">
+                    <label>End</label>
+                    <input type="time" id="sessionEnd">
+                    <br>
+                    <button onclick="assignSession()">Assign Session</button>
+                    <p class="message" id="sessionMessage"></p>
+                </div>
+                <div class="section">
+                    <h3>Assigned Sessions</h3>
+                    <div id="sessionTable"></div>
+                </div>
+            </div>
+
+            <div class="page" id="timetablePage">
+                <h2>Timetable</h2>
+                <div id="timetableTable"></div>
+            </div>
+
+            <div class="page" id="leavePage">
+                <h2>Leave Requests</h2>
+                <div class="section">
+                    <h3>Submit Leave Request</h3>
+                    <select id="leaveTutor"><option value="">Select Tutor</option></select>
+                    <label>Leave Date</label>
+                    <input type="date" id="leaveDate">
+                    <input type="text" id="leaveReason" placeholder="Enter Leave Reason">
+                    <br>
+                    <button onclick="submitLeave()">Submit Request</button>
+                    <p class="message" id="leaveMessage"></p>
+                    <h3>Total Requests: <span id="leaveCount">0</span></h3>
+                </div>
+                <div class="section">
+                    <h3>Leave Details</h3>
+                    <div id="leaveTable"></div>
+                </div>
+            </div>
+
+            <div class="page" id="notificationsPage">
+                <h2>Notifications</h2>
+                <div id="notificationList"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        var people = [
+            {
+                name: "Dr. Meenakshi",
+                username: "admin@skcet.ac.in",
+                password: "admin123",
+                role: "Admin",
+                department: "Administration"
+            },
+            {
+                name: "Dr. Ramesh Kumar",
+                username: "26cs475@skcet.ac.in",
+                password: "hod123",
+                role: "HOD",
+                department: "Computer Science"
+            },
+            {
+                name: "Dr. Lakshmi Priya",
+                username: "26cs480@skcet.ac.in",
+                password: "hod123",
+                role: "HOD",
+                department: "Information Technology"
+            },
+            {
+                name: "Arun Kumar",
+                username: "26cs101@skcet.ac.in",
+                password: "tutor123",
+                role: "Tutor",
+                subject: "Mathematics",
+                limit: 6
+            },
+            {
+                name: "Divya Sri",
+                username: "26cs102@skcet.ac.in",
+                password: "tutor123",
+                role: "Tutor",
+                subject: "Physics",
+                limit: 5
+            },
+            {
+                name: "Karthik Raj",
+                username: "26cs103@skcet.ac.in",
+                password: "tutor123",
+                role: "Tutor",
+                subject: "Computer Science",
+                limit: 7
+            },
+            {
+                name: "Sneha Devi",
+                username: "26cs104@skcet.ac.in",
+                password: "tutor123",
+                role: "Tutor",
+                subject: "English",
+                limit: 4
+            }
+        ];
+
+        var batches = ["CSE-A", "CSE-B", "IT-A", "IT-B"];
+
+        var sessions = [
+            {
+                tutor: people[3],
+                batch: "CSE-A",
+                date: "2026-12-10",
+                start: "09:00",
+                end: "11:00",
+                hours: 2
+            },
+            {
+                tutor: people[4],
+                batch: "IT-A",
+                date: "2026-12-10",
+                start: "10:00",
+                end: "12:00",
+                hours: 2
+            }
+        ];
+
+        var leaveRequests = [];
+        var notifications = [];
+        var currentUser = null;
+
+        function esc(text) {
+            return String(text)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;");
+        }
+
+        function login() {
+            var email = document.getElementById("username").value.trim().toLowerCase();
+            var password = document.getElementById("password").value;
+            var role = document.getElementById("role").value;
+            var found = null;
+
+            if (email == "" || password == "" || role == "") {
+                document.getElementById("message").innerHTML =
+                    "Please enter all details.";
+                return;
+            }
+
+            for (var i = 0; i < people.length; i++) {
+                if (people[i].username.toLowerCase() == email &&
+                    people[i].password == password &&
+                    people[i].role == role) {
+                    found = people[i];
+                }
+            }
+
+            if (found == null) {
+                document.getElementById("message").innerHTML =
+                    "Invalid email, password, or role.";
+                return;
+            }
+
+            currentUser = found;
+            document.getElementById("loginPage").style.display = "none";
+            document.getElementById("app").style.display = "block";
+            document.getElementById("welcome").innerHTML =
+                "Welcome, " + esc(currentUser.name);
+            document.getElementById("roleMessage").innerHTML =
+                "Signed in as " + esc(currentUser.role);
+
+            if (currentUser.role == "Tutor") {
+                document.getElementById("tutorNav").style.display = "none";
+                document.getElementById("sessionNav").style.display = "none";
+            } else {
+                document.getElementById("tutorNav").style.display = "inline-block";
+                document.getElementById("sessionNav").style.display = "inline-block";
+            }
+
+            fillTutorChoices();
+            fillBatchChoices();
+            updateDashboard();
+            showPage("dashboardPage");
+        }
+
+        function logout() {
+            currentUser = null;
+            document.getElementById("app").style.display = "none";
+            document.getElementById("loginPage").style.display = "block";
+            document.getElementById("username").value = "";
+            document.getElementById("password").value = "";
+            document.getElementById("role").value = "";
+            document.getElementById("message").innerHTML = "";
+        }
+
+        function showPage(pageId) {
+            if (currentUser == null) {
+                return;
+            }
+
+            if (currentUser.role == "Tutor" &&
+                (pageId == "tutorsPage" || pageId == "sessionsPage")) {
+                pageId = "dashboardPage";
+            }
+
+            var pages = document.getElementsByClassName("page");
+
+            for (var i = 0; i < pages.length; i++) {
+                pages[i].style.display = "none";
+            }
+
+            document.getElementById(pageId).style.display = "block";
+
+            if (pageId == "dashboardPage") {
+                updateDashboard();
+            } else if (pageId == "tutorsPage") {
+                updateTutorPage();
+            } else if (pageId == "sessionsPage") {
+                updateSessionPage();
+            } else if (pageId == "timetablePage") {
+                updateTimetablePage();
+            } else if (pageId == "leavePage") {
+                updateLeavePage();
+            } else if (pageId == "notificationsPage") {
+                updateNotificationsPage();
+            }
+        }
+
+        function getByRole(role) {
+            var list = [];
+
+            for (var i = 0; i < people.length; i++) {
+                if (people[i].role == role) {
+                    list.push(people[i]);
+                }
+            }
+
+            return list;
+        }
+
+        function makeTable(headers, rows) {
+            var html = "<table><tr>";
+
+            for (var i = 0; i < headers.length; i++) {
+                html += "<th>" + esc(headers[i]) + "</th>";
+            }
+
+            html += "</tr>";
+
+            for (var r = 0; r < rows.length; r++) {
+                html += "<tr>";
+
+                for (var c = 0; c < rows[r].length; c++) {
+                    html += "<td>" + esc(rows[r][c]) + "</td>";
+                }
+
+                html += "</tr>";
+            }
+
+            html += "</table>";
+            return html;
+        }
+
+        function updateDashboard() {
+            var cards = "";
+            var details = "";
+            var tutorList = getByRole("Tutor");
+            var hodList = getByRole("HOD");
+
+            if (currentUser.role == "Admin") {
+                cards += '<div class="card"><h3>HODs</h3><h2>' + hodList.length + '</h2></div>';
+                cards += '<div class="card"><h3>Tutors</h3><h2>' + tutorList.length + '</h2></div>';
+                cards += '<div class="card"><h3>Sessions</h3><h2>' + sessions.length + '</h2></div>';
+                cards += '<div class="card"><h3>Leave Requests</h3><h2>' + leaveRequests.length + '</h2></div>';
+                details = '<div class="section"><h3>Admin Details</h3>' +
+                    makeTable(["Name", "Email", "Department"], [[currentUser.name, currentUser.username, currentUser.department]]) +
+                    '</div><div class="section"><h3>HOD Details</h3>';
+
+                var hodRows = [];
+                for (var h = 0; h < hodList.length; h++) {
+                    hodRows.push([hodList[h].name, hodList[h].username, hodList[h].department]);
+                }
+                details += makeTable(["Name", "Email", "Department"], hodRows) + '</div>';
+            } else if (currentUser.role == "HOD") {
+                cards += '<div class="card"><h3>Department</h3><h2>' + esc(currentUser.department) + '</h2></div>';
+                cards += '<div class="card"><h3>Tutors</h3><h2>' + tutorList.length + '</h2></div>';
+                cards += '<div class="card"><h3>Sessions</h3><h2>' + sessions.length + '</h2></div>';
+                cards += '<div class="card"><h3>Leave Requests</h3><h2>' + leaveRequests.length + '</h2></div>';
+                details = '<div class="section"><h3>My HOD Details</h3>' +
+                    makeTable(["Name", "Email", "Department"], [[currentUser.name, currentUser.username, currentUser.department]]) +
+                    '</div>';
+            } else {
+                var mySessions = 0;
+                var myLeaves = 0;
+
+                for (var s = 0; s < sessions.length; s++) {
+                    if (sessions[s].tutor == currentUser) {
+                        mySessions++;
+                    }
+                }
+
+                for (var l = 0; l < leaveRequests.length; l++) {
+                    if (leaveRequests[l].tutor == currentUser) {
+                        myLeaves++;
+                    }
+                }
+
+                cards += '<div class="card"><h3>Daily Limit</h3><h2>' + currentUser.limit + ' hours</h2></div>';
+                cards += '<div class="card"><h3>Subject</h3><h2>' + esc(currentUser.subject) + '</h2></div>';
+                cards += '<div class="card"><h3>My Sessions</h3><h2>' + mySessions + '</h2></div>';
+                cards += '<div class="card"><h3>My Leave Requests</h3><h2>' + myLeaves + '</h2></div>';
+                details = '<div class="section"><h3>My Tutor Details</h3>' +
+                    makeTable(["Name", "Subject", "Daily Workload Limit"], [[currentUser.name, currentUser.subject, currentUser.limit + " hours"]]) +
+                    '</div>';
+            }
+
+            document.getElementById("dashboardCards").innerHTML = cards;
+            document.getElementById("dashboardDetails").innerHTML = details;
+        }
+
+        function updateTutorPage() {
+            var rows = [];
+            var tutors = getByRole("Tutor");
+
+            if (currentUser.role == "Tutor") {
+                document.getElementById("tutorManager").style.display = "none";
+                rows.push([currentUser.name, currentUser.subject, currentUser.limit + " hours"]);
+            } else {
+                document.getElementById("tutorManager").style.display = "block";
+
+                for (var i = 0; i < tutors.length; i++) {
+                    rows.push([tutors[i].name, tutors[i].subject, tutors[i].limit + " hours"]);
+                }
+            }
+
+            document.getElementById("tutorTable").innerHTML =
+                makeTable(["Tutor Name", "Subject", "Daily Workload Limit"], rows);
+        }
+
+        function addTutor() {
+            if (currentUser == null || currentUser.role == "Tutor") {
+                return;
+            }
+
+            var name = document.getElementById("tutorName").value.trim();
+            var subject = document.getElementById("subject").value.trim();
+            var limit = Number(document.getElementById("limit").value);
+
+            if (name == "" || subject == "" || limit <= 0 || isNaN(limit)) {
+                document.getElementById("tutorMessage").innerHTML =
+                    "Enter a name, subject, and limit greater than zero.";
+                return;
+            }
+
+            if (limit > 24) {
+                document.getElementById("tutorMessage").innerHTML =
+                    "The daily limit cannot be more than 24 hours.";
+                return;
+            }
+
+            people.push({
+                name: name,
+                username: "",
+                password: "",
+                role: "Tutor",
+                subject: subject,
+                limit: limit
+            });
+
+            document.getElementById("tutorName").value = "";
+            document.getElementById("subject").value = "";
+            document.getElementById("limit").value = "";
+            document.getElementById("tutorMessage").innerHTML = "Tutor added successfully.";
+
+            fillTutorChoices();
+            updateTutorPage();
+            updateDashboard();
+        }
+
+        function fillTutorChoices() {
+            var sessionChoice = document.getElementById("sessionTutor");
+            var leaveChoice = document.getElementById("leaveTutor");
+            var tutorList = getByRole("Tutor");
+
+            sessionChoice.innerHTML = '<option value="">Select Tutor</option>';
+            leaveChoice.innerHTML = '<option value="">Select Tutor</option>';
+
+            for (var i = 0; i < tutorList.length; i++) {
+                var personIndex = people.indexOf(tutorList[i]);
+                var optionText = esc(tutorList[i].name);
+
+                if (currentUser.role == "Tutor" && tutorList[i] != currentUser) {
+                    continue;
+                }
+
+                if (currentUser.role != "Tutor") {
+                    sessionChoice.innerHTML += '<option value="' + personIndex + '">' + optionText + '</option>';
+                }
+
+                leaveChoice.innerHTML += '<option value="' + personIndex + '">' + optionText + '</option>';
+            }
+        }
+
+        function fillBatchChoices() {
+            var batchChoice = document.getElementById("sessionBatch");
+            batchChoice.innerHTML = '<option value="">Select Batch</option>';
+
+            for (var i = 0; i < batches.length; i++) {
+                batchChoice.innerHTML += '<option value="' + batches[i] + '">' + batches[i] + '</option>';
+            }
+        }
+
+        function toMinutes(time) {
+            var parts = time.split(":");
+            return Number(parts[0]) * 60 + Number(parts[1]);
+        }
+
+        function updateSessionPage() {
+            fillTutorChoices();
+            fillBatchChoices();
+            showSessionTable();
+        }
+
+        function assignSession() {
+            if (currentUser == null || currentUser.role == "Tutor") {
+                return;
+            }
+
+            var tutorIndex = document.getElementById("sessionTutor").value;
+            var batch = document.getElementById("sessionBatch").value;
+            var date = document.getElementById("sessionDate").value;
+            var start = document.getElementById("sessionStart").value;
+            var end = document.getElementById("sessionEnd").value;
+            var message = document.getElementById("sessionMessage");
+
+            if (tutorIndex == "" || batch == "" || date == "" || start == "" || end == "") {
+                message.innerHTML = "Choose a tutor, batch, date, start time, and end time.";
+                return;
+            }
+
+            var tutor = people[Number(tutorIndex)];
+            var startMinutes = toMinutes(start);
+            var endMinutes = toMinutes(end);
+
+            if (endMinutes <= startMinutes) {
+                message.innerHTML = "The end time must be later than the start time.";
+                return;
+            }
+
+            var hours = (endMinutes - startMinutes) / 60;
+            var usedHours = 0;
+
+            for (var i = 0; i < sessions.length; i++) {
+                if (sessions[i].tutor == tutor && sessions[i].date == date) {
+                    usedHours += sessions[i].hours;
+                }
+            }
+
+            if (usedHours + hours > tutor.limit) {
+                message.innerHTML = "Workload limit exceeded for " + esc(tutor.name) + ".";
+                return;
+            }
+
+            for (var j = 0; j < sessions.length; j++) {
+                var oldSession = sessions[j];
+
+                if (oldSession.date == date) {
+                    var overlap = startMinutes < toMinutes(oldSession.end) &&
+                        endMinutes > toMinutes(oldSession.start);
+
+                    if (overlap && oldSession.tutor == tutor) {
+                        message.innerHTML = "This tutor already has a session at that time.";
+                        return;
+                    }
+
+                    if (overlap && oldSession.batch == batch) {
+                        message.innerHTML = "This batch already has a session at that time.";
+                        return;
+                    }
+                }
+            }
+
+            sessions.push({
+                tutor: tutor,
+                batch: batch,
+                date: date,
+                start: start,
+                end: end,
+                hours: hours
+            });
+
+            document.getElementById("sessionDate").value = "";
+            document.getElementById("sessionStart").value = "";
+            document.getElementById("sessionEnd").value = "";
+            message.innerHTML = "Session assigned successfully.";
+
+            showSessionTable();
+            updateTimetablePage();
+            updateDashboard();
+        }
+
+        function getSessionRows(onlyMySessions) {
+            var list = [];
+
+            for (var i = 0; i < sessions.length; i++) {
+                if (!onlyMySessions || sessions[i].tutor == currentUser) {
+                    list.push(sessions[i]);
+                }
+            }
+
+            list.sort(function(a, b) {
+                if (a.date != b.date) {
+                    return a.date < b.date ? -1 : 1;
+                }
+                return toMinutes(a.start) - toMinutes(b.start);
+            });
+
+            var rows = [];
+            for (var j = 0; j < list.length; j++) {
+                rows.push([
+                    list[j].date,
+                    list[j].start + " - " + list[j].end,
+                    list[j].tutor.name,
+                    list[j].tutor.subject,
+                    list[j].batch,
+                    list[j].hours + " hours"
+                ]);
+            }
+
+            return rows;
+        }
+
+        function showSessionTable() {
+            document.getElementById("sessionTable").innerHTML =
+                makeTable(["Date", "Time", "Tutor", "Subject", "Batch", "Duration"], getSessionRows(false));
+        }
+
+        function updateTimetablePage() {
+            var onlyMySessions = currentUser.role == "Tutor";
+            var rows = getSessionRows(onlyMySessions);
+            document.getElementById("timetableTable").innerHTML =
+                makeTable(["Date", "Time", "Tutor", "Subject", "Batch", "Duration"], rows);
+        }
+
+        function updateLeavePage() {
+            fillTutorChoices();
+
+            var rows = [];
+            var requestCount = 0;
+
+            for (var i = 0; i < leaveRequests.length; i++) {
+                if (currentUser.role != "Tutor" || leaveRequests[i].tutor == currentUser) {
+                    rows.push([
+                        leaveRequests[i].tutor.name,
+                        leaveRequests[i].date,
+                        leaveRequests[i].reason,
+                        leaveRequests[i].submittedBy
+                    ]);
+                    requestCount++;
+                }
+            }
+
+            document.getElementById("leaveCount").innerHTML = requestCount;
+            document.getElementById("leaveTable").innerHTML =
+                makeTable(["Tutor", "Leave Date", "Reason", "Submitted By"], rows);
+        }
+
+        function submitLeave() {
+            var tutorIndex = document.getElementById("leaveTutor").value;
+            var date = document.getElementById("leaveDate").value;
+            var reason = document.getElementById("leaveReason").value.trim();
+            var message = document.getElementById("leaveMessage");
+
+            if (tutorIndex == "" || date == "" || reason == "") {
+                message.innerHTML = "Choose a tutor and date, and enter a reason.";
+                return;
+            }
+
+            var tutor = people[Number(tutorIndex)];
+            var request = {
+                tutor: tutor,
+                date: date,
+                reason: reason,
+                submittedBy: currentUser.name
+            };
+
+            leaveRequests.push(request);
+            notifications.push({
+                text: "Leave request submitted for " + tutor.name + " on " + date + "."
+            });
+
+            document.getElementById("leaveDate").value = "";
+            document.getElementById("leaveReason").value = "";
+            message.innerHTML = "Leave request submitted successfully.";
+
+            updateLeavePage();
+            updateNotificationsPage();
+            updateDashboard();
+        }
+
+        function updateNotificationsPage() {
+            var html = "";
+
+            if (notifications.length == 0) {
+                html = "<p>No notifications yet.</p>";
+            }
+
+            for (var i = notifications.length - 1; i >= 0; i--) {
+                html += '<div class="notification">' +
+                    esc(notifications[i].text) + '</div>';
+            }
+
+            document.getElementById("notificationList").innerHTML = html;
+        }
+    </script>
+</body>
+</html>
